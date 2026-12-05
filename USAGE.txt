@@ -1,0 +1,12 @@
+CATENARY DOCK
+
+Run python3 -m http.server 8000 in this directory and open http://localhost:8000.
+Mount one of the stock cords. Both anchors are at equal heights and eight units
+apart. Raise both anchors half a unit or wind a quarter unit of free cord.
+The sight line at 4.25 and anchor limit at 7.00 apply to the same rig reading.
+
+The span selector toggles the old straight chord and the actual hanging cord.
+Use the downloads to retain both original images and the measured trace.
+Save rig and Open rig preserve the original cord and the completed adjustments.
+
+Tests run with node --test test/rig.test.mjs.

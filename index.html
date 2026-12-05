@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catenary Dock</title><link rel="stylesheet" href="style.css"><script src="src/panel.mjs" type="module"></script>
+</head>
+<body>
+<main>
+<header><h1>Catenary Dock</h1><div class="controls"><button id="save">Save rig</button><label for="open">Open rig</label><input type="file" id="open" accept="application/json,.json"></div></header>
+<div class="bench">
+<section class="card scene" aria-labelledby="span"><div class="line"><h2 id="span">Span</h2><select id="view" aria-label="Span view"><option value="live">Hanging cord</option><option value="old">Old chord</option></select></div>
+<canvas id="plot" width="161" height="181" aria-label="Cross section of the anchors and cord"></canvas>
+<div class="legend"><span><i class="thread"></i> Cord</span><span><i class="chord"></i> Old chord</span><span><i class="sill"></i> Sill top</span></div></section>
+<aside>
+<section class="card" aria-labelledby="controls"><h2 id="controls">Rig controls</h2>
+<div class="line choose"><select id="stock" aria-label="Stock cord"><option value="brack">Brack · 10.00</option><option value="rill">Rill · 8.75</option></select><button id="mount">Mount cord</button></div>
+<div class="controls"><button id="lift">Raise both anchors</button><button id="wind">Wind ¼ length</button></div>
+<dl><div><dt>Anchor height</dt><dd id="anchor">6</dd></div><div><dt>Free length</dt><dd id="free">10</dd></div><div><dt>Lift steps</dt><dd id="lifts">0</dd></div><div><dt>Wound length</dt><dd id="wound">0</dd></div></dl>
+</section>
+<section class="card" aria-labelledby="result-heading"><div class="line"><h2 id="result-heading">Clearance and load</h2><output id="pass">Hold</output></div>
+<dl><div><dt>Lowest point ≥ 4.25</dt><dd id="low"></dd></div><div><dt>Anchor force ≤ 7.00</dt><dd id="force"></dd></div><div><dt>Horizontal load</dt><dd id="h-force"></dd></div><div><dt>Downward load</dt><dd id="v-force"></dd></div></dl>
+<div class="controls exports"><button id="old">Old chord PNG</button><button id="live">Live cord PNG</button><button id="csv">Trace CSV</button></div></section>
+</aside>
+</div>
+<p id="status" role="status"></p>
+<canvas id="native" width="161" height="181" hidden></canvas>
+</main>
+</body>
+</html>

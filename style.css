@@ -1,0 +1,18 @@
+:root{font:16px system-ui,sans-serif;color:#e9f0de;background:#162326;color-scheme:dark;--edge:#4d6869;--quiet:#bac9ba;--light:#ffe0a0}
+*{box-sizing:border-box} body{margin:0} main{width:min(1040px,100%);margin:auto;padding:42px 25px}
+h1,h2,p,dl,dd{margin:0} h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.065em;line-height:.95;color:var(--light)} h2{font-size:1.1rem}
+header,.line,.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin-bottom:25px}.controls,.legend{justify-content:flex-start;gap:8px}
+.bench{display:grid;grid-template-columns:minmax(290px,1.04fr) minmax(290px,1fr);gap:15px} aside{display:grid;align-content:start;gap:15px;min-width:0}
+.card{border:1px solid var(--edge);background:#213537;border-radius:15px;padding:17px;min-width:0}
+button,select,label[for=open]{border:1px solid #799090;border-radius:8px;background:#2f4748;min-height:41px;padding:8px 11px;color:inherit;font:inherit;cursor:pointer}
+button:hover:not(:disabled),label[for=open]:hover{background:#425b58} button:disabled{opacity:.6;cursor:default}
+button:focus-visible,select:focus-visible,.controls:focus-within label{outline:2px solid var(--light);outline-offset:3px}
+#open{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#plot{display:block;width:min(100%,400px);height:auto;margin:16px auto 8px;border:1px solid var(--edge);border-radius:8px;image-rendering:pixelated}
+.legend{font-size:.86rem;color:var(--quiet);gap:14px;padding-top:6px}.legend i{display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:4px}.thread{background:#67d7b3}.chord{background:#899d8f}.sill{background:#aa8a69}
+.choose{justify-content:flex-start;margin:12px 0 9px} #lift{background:#ffe0a0;color:#203032;border-color:#ffe0a0;font-weight:650}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:14px} dt{font-size:.83rem;color:var(--quiet)} dd{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.37rem;color:var(--light)}
+#pass{border:1px solid #ba8261;color:#ffcea3;border-radius:7px;padding:4px 8px;font-weight:650} #pass[data-approved=true]{border-color:#6bba9a;color:#acf3d5}
+.exports{margin-top:14px} #status{margin:12px 0 0;min-height:1.3em;color:var(--light)}
+@media(max-width:660px){main{padding:24px 12px}.bench{grid-template-columns:minmax(0,1fr)}.card{padding:13px} #plot{max-width:330px}}
