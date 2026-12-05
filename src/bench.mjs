@@ -3,7 +3,7 @@ const step=3;
 export const actions=Object.freeze(['horizontal','dry','turn','vertical']);
 export function spot(sample,phase){
   if(!mixtures.includes(sample)||!phases.includes(phase))throw new RangeError('Choose stocked teaching dyes and second phase.');
-  return {sample,phase,x:0,y:0,dry:false,turned:false,trail:[]};
+  return {sample,phase,x:0,y:0,dry:false,turned:false,trail:[],press:null,pour:null};
 }
 export function allowed(s,action){
   switch(action){

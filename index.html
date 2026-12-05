@@ -5,5 +5,43 @@
 <div class="side"><section><h2>Develop</h2><div class="row"><label>Dye fixture <select id="sample"><option value="single">Single</option><option value="mixed">Mixture</option></select></label><label>Second phase <select id="phase"><option value="match">Matching</option><option value="split">Separating</option></select></label><button id="mount">Spot fresh plate</button></div>
 <div class="row"><button class="strong" id="horizontal">Advance first front</button><button id="dry">Dry plate</button><button id="turn">Turn 90°</button><button class="strong" id="vertical">Advance second front</button></div><p id="notice" role="status"></p><p id="reading"></p><div class="row"><button id="preview-first">Preview first axis</button><button id="preview-both">Preview both axes</button></div><ul id="preview"></ul></section>
 <section><h2>Development history</h2><ol id="history"></ol></section></div>
+<section class="prep"><h2>R preparation sheet</h2>
+<p id="prep-status" role="status"></p>
+<div class="row">
+<label>Band landing c (stops every half grid, fixture rests at 47) <select id="c-stop"></select></label>
+<button class="strong" id="press">Press the strip once</button>
+</div>
+<p id="prep-rationale"></p>
+<div class="prep-grid">
+<div><h3>Plate and diagonal band</h3><canvas id="prep-view" aria-label="Finished original plate with the translatable diagonal collection band"></canvas></div>
+<div><h3>Handed-over strip (only after a real press)</h3><canvas id="strip-view" aria-label="Collected dye strip with slanted contact edges"></canvas></div>
+</div>
+<h3>Landing evaluation (clean box)</h3>
+<table><thead><tr><th>c</th><th>new R</th><th>Q taken</th><th>W taken</th><th>R purity</th><th>Verdict</th></tr></thead><tbody id="stop-table"></tbody></table>
+<h3>Spot reconciliation: strip plus remaining plate equals the original</h3>
+<table><thead><tr><th>spot</th><th>dye</th><th>original</th><th>contact fraction</th><th>on strip</th><th>left on plate</th><th>check</th></tr></thead><tbody id="reconcile"></tbody></table>
+</section>
+<section class="receiving"><h2>Receiving box</h2>
+<div class="row">
+<label>Shift collection box <select id="box-select"></select></label>
+<button id="box-add">New box</button>
+</div>
+<div class="row">
+<label>Empty-box Q <input id="box-q" placeholder="e.g. 0 or 1/2" inputmode="decimal"></label>
+<label>Empty-box R <input id="box-r" placeholder="e.g. 0" inputmode="decimal"></label>
+<label>Empty-box W <input id="box-w" placeholder="e.g. 1/2" inputmode="decimal"></label>
+<button id="box-save">Save independent readings</button>
+<button id="box-import">Import readings</button>
+<input type="file" id="box-file" accept="application/json,.json" hidden>
+</div>
+<div class="row">
+<button id="review-clean">Review against clean box (0,0,0)</button>
+<button id="review-half">Review against W 1/2 box</button>
+<button class="strong" id="pour">Transfer strip into selected box</button>
+<button id="handover">Export handover</button>
+</div>
+<p id="receiving-status" role="status"></p>
+<table><thead><tr><th>dye</th><th>box’s own</th><th>strip brings</th><th>box total</th></tr></thead><tbody id="receiving-table"></tbody></table>
+</section>
 <section class="records"><h2>Originals and shift</h2><div class="row"><button id="archive">Keep this plate</button><label>Original <select id="record"><option value="live">Current</option></select></label><button id="dye-png">Dye PNG</button><button id="front-png">Front PNG</button><button id="csv">Development CSV</button><button id="json">Plate JSON</button><button id="save">Save shift</button><label class="upload">Open shift <input type="file" id="open" accept="application/json,.json"></label></div><div class="row"><label>Proof type <select id="role"><option value="stain">Dye</option><option value="front">Front</option></select></label><label class="upload">Check original <input type="file" id="compare" accept="image/png"></label></div><p id="audit" role="status"></p></section></div>
 </main></body></html>
