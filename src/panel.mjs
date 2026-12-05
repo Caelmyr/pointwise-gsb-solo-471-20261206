@@ -2,6 +2,7 @@ import {maxLift,shortestFree,windingPitch} from './stock.mjs';
 import {mount,operate,reading} from './rig.mjs';
 import {width,height,plate,traceCsv} from './records.mjs';
 import {save,reopen} from './archive.mjs';
+import {mountShiftSheet} from './shift-panel.mjs';
 
 const byId=id=>document.getElementById(id);
 const format=value=>value.toFixed(3);
@@ -60,3 +61,4 @@ byId('open').addEventListener('change',async event=>{
   }
 });
 render();
+mountShiftSheet(byId('shift-sheet'));

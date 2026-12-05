@@ -9,4 +9,35 @@ The span selector toggles the old straight chord and the actual hanging cord.
 Use the downloads to retain both original images and the measured trace.
 Save rig and Open rig preserve the original cord and the completed adjustments.
 
-Tests run with node --test test/rig.test.mjs.
+OUTGOING-LINE SHIFT SHEET (出线班单)
+The sheet is embedded at the bottom of index.html and also served standalone at
+shift.html (use it to reopen a saved shift on a new page). It starts from the
+fixed work order: Brack free length 10.00, equal end height 6.00, original
+span 8, uniform line weight, true lowest coordinate >= 4.25 and each end
+resultant <= 7.00, with the original 0.50 raise pitch and 0.25 take-up gear.
+
+It lists exactly the three Pareto-optimal deliverable plans (raise count versus
+actually taken free length):
+  P1 no raise, five wind gears  (0 raises, 1.25 taken; min 4.4516, F 6.9551)
+  P2 one raise, three wind gears (1 raise, 0.75 taken; min 4.4606, F 6.2641)
+  P3 preserve original length, two raises (2 raises, 0 taken; min 4.3456, F 6.0364)
+Plan steps are never written into the process ledger until a real raise/wind
+action is pressed. A state with enough clearance but an end force over 7.00
+(such as six wind gears) stays blocked.
+
+The clamp bench verifies the two real inclined clamps (s = +1 and s = -1,
+preload 4, friction 0.5) against the sealed LEFT-end directed force of the
+correct P3 Brack batch F = (3.382018791, 5.000000000) in x-toward-centre /
+y-down coordinates. s = +1 contacts and holds; s = -1 contacts but slips. A
+return label reading only |45 deg| is compatible with both signs, so both
+judgments are shown; the other cable's force is never substituted and the
+resultant magnitude alone is never used to sign off.
+
+"存班单" downloads a JSON shift card carrying the original plans, every real
+field-progress entry with measured readings, the sealed end record, clamp
+verification log, trace tables and the two original PNGs. "读班单 / 新页开回"
+restores it (the same control exists on shift.html). The handoff button opens
+the current sheet in a new shift.html page via session storage.
+
+Tests run with node --test test/rig.test.mjs test/shift.test.mjs
+(or npm test, which runs every test/*.test.mjs).

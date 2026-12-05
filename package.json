@@ -1,0 +1,10 @@
+{
+  "name": "catenary-dock",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Catenary Dock browser rig with the outgoing-line shift sheet and inclined clamp verification",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "test": "node --test test/rig.test.mjs test/shift.test.mjs"
+  }
+}
