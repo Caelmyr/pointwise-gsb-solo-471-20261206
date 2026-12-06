@@ -9,4 +9,37 @@ The span selector toggles the old straight chord and the actual hanging cord.
 Use the downloads to retain both original images and the measured trace.
 Save rig and Open rig preserve the original cord and the completed adjustments.
 
-Tests run with node --test test/rig.test.mjs.
+CLAMP WORK ORDER
+
+The order card is the single ordinary entry ("Run order once"). It builds the
+real incoming material on its own: a Brack cord mounted, raised once and wound
+twice, then saved and reopened through the normal rig ledger, giving free
+length 9.50 between equal anchors at height 6.50. A single 2.00-weight clamp is
+offered to the four fixed arc stations 2.00 / 3.50 / 4.00 / 4.50 measured along
+the free cable from the left hook. The cable is inextensible, the clamp does
+not slip and is not pinned to a wall, so its position moves with the two
+catenary pieces and the tangent kink at the clamp is real.
+
+The bench evaluates every station against the order limits (whole-cable lowest
+point >= 4.09 and the larger anchor resultant <= 8.05), removes Pareto-
+dominated stations, and hangs the one non-dominated station chosen by the
+maximin remaining-margin rule. It signs only on a successful hang; a failure
+leaves the original material and every archive unchanged. The card lists why
+the real station was taken, the other real trade-off, both anchor margins and
+the actual clamp coordinate. Save hung order / Open hung order reopen the same
+actual workpiece by recomputing all physics, so a tampered station, weight or
+limit cannot fake a sign-off. After signing, all later reads use that one
+station only. Downloads cover the hung cable PNG and trace CSV.
+
+RECEIVING BENCH
+
+The receiving bench scans fixed guide rails in its own coordinates whose
+abscissa runs right from the left hook. One shared two-decimal workpiece is
+cut from the signed continuous cable and both rails (bench x 1.10 to 1.65,
+tops 4.70 and 4.80) are probed independently for a minimum local clearance of
+0.05. Missing reads are reported for refill and a rail whose cable comes inside
+the clearance is returned; each result stays independently readable and the
+upstream workpiece is never altered. Rail tables CSV exports the shared
+workpiece plus both probe tables.
+
+Tests run with node --test test/rig.test.mjs test/dock.test.mjs.

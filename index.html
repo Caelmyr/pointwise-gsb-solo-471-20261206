@@ -20,6 +20,28 @@
 <section class="card" aria-labelledby="result-heading"><div class="line"><h2 id="result-heading">Clearance and load</h2><output id="pass">Hold</output></div>
 <dl><div><dt>Lowest point ≥ 4.25</dt><dd id="low"></dd></div><div><dt>Anchor force ≤ 7.00</dt><dd id="force"></dd></div><div><dt>Horizontal load</dt><dd id="h-force"></dd></div><div><dt>Downward load</dt><dd id="v-force"></dd></div></dl>
 <div class="controls exports"><button id="old">Old chord PNG</button><button id="live">Live cord PNG</button><button id="csv">Trace CSV</button></div></section>
+<section class="card order" aria-labelledby="order-heading">
+<div class="line"><h2 id="order-heading">Clamp work order</h2><output id="order-stamp">Not hung</output></div>
+<p class="order-spec">Incoming Brack: 1 lift, 2 winds · free length 9.50 · anchors 6.50 · clamp weight 2.00 · stations 2 / 3.5 / 4 / 4.5 · floor ≥ 4.09 · force ≤ 8.05</p>
+<div class="controls"><button id="issue">Run order once</button><button id="save-order" disabled>Save hung order</button></div>
+<label for="open-order" class="file-label">Open hung order</label><input type="file" id="open-order" accept="application/json,.json">
+<dl>
+<div><dt>Hung station (arc from left)</dt><dd id="hung-station">—</dd></div>
+<div><dt>Clamp coordinate</dt><dd id="hung-clamp">—</dd></div>
+<div><dt>Whole-cable lowest point</dt><dd id="hung-low">—</dd></div>
+<div><dt>Left / right resultant</dt><dd id="hung-forces">—</dd></div>
+<div><dt>Larger force margin</dt><dd id="hung-force-margin">—</dd></div>
+<div><dt>Floor margin</dt><dd id="hung-floor-margin">—</dd></div>
+</dl>
+<div class="controls exports"><button id="order-png" disabled>Hung cable PNG</button><button id="order-csv" disabled>Hung trace CSV</button></div>
+<ul id="rationale" class="rationale"></ul>
+</section>
+<section class="card bench-card" aria-labelledby="bench-heading">
+<div class="line"><h2 id="bench-heading">Receiving bench · fixed guide rails</h2><output id="bench-stamp">No workpiece</output></div>
+<p class="order-spec">Bench abscissa runs right from the left hook. Shared 2-decimal workpiece. Rails cover bench x 1.10–1.65, tops 4.70 and 4.80; required gap ≥ 0.05 at every point.</p>
+<div class="controls"><button id="scan" disabled>Scan rails</button><button id="rail-csv" disabled>Rail tables CSV</button></div>
+<dl id="rail-results"></dl>
+</section>
 </aside>
 </div>
 <p id="status" role="status"></p>
